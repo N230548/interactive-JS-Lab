@@ -1,0 +1,272 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #F0E2D3,
+        #E8D5C5,
+        #F8F1EA
+    );
+    color: #211A17;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(
+        120deg,
+        #211A17,
+        #49352C,
+        #95664C
+    );
+    color: #F0E2D3;
+    text-align: center;
+    padding: 35px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+nav {
+    background: linear-gradient(
+        90deg,
+        #49352C,
+        #211A17
+    );
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: #F0E2D3;
+    text-decoration: none;
+    margin: 0 5px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    color: #C58B65;
+}
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+section {
+    background: linear-gradient(
+        135deg,
+        #FFFBF7,
+        #F0E2D3
+    );
+    padding: 35px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    border: 1px solid #D9BCA7;
+    box-shadow: 0 4px 14px rgba(33, 26, 23, 0.08);
+    scroll-margin-top: 90px;
+}
+
+section h2 {
+    color: #713F2B;
+    margin-bottom: 12px;
+}
+
+section h3 {
+    color: #49352C;
+    margin-bottom: 10px;
+}
+
+.demo-box {
+    background: linear-gradient(
+        135deg,
+        #FFFBF7,
+        #E8D5C5
+    );
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    border: 1px solid #D9BCA7;
+}
+
+.demo-box button {
+    margin-top: 15px;
+}
+
+.demo-box p {
+    margin-top: 12px;
+}
+
+button {
+    background: linear-gradient(
+        120deg,
+        #95664C,
+        #C58B65
+    );
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(
+        120deg,
+        #49352C,
+        #713F2B
+    );
+}
+
+#variableOutput,
+#scopeOutput,
+#functionOutput,
+#expressionOutput,
+#arrowOutput,
+#anonymousOutput,
+#iifeOutput,
+#functionTypesOutput,
+#popupOutput {
+    margin-top: 15px;
+    color: #49352C;
+}
+
+#foodCard {
+    background: linear-gradient(
+        135deg,
+        #F0E2D3,
+        #E8D5C5
+    );
+    border: 1px solid #D9BCA7;
+    padding: 25px;
+    margin-top: 15px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#foodCard h3 {
+    color: #713F2B;
+}
+
+#foodCard:hover {
+    box-shadow: 0 4px 12px rgba(33, 26, 23, 0.15);
+}
+
+.event-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+}
+
+.event-row button {
+    white-space: nowrap;
+    min-width: 170px;
+}
+
+.event-row span {
+    color: #49352C;
+    font-size: 14px;
+}
+
+#events p {
+    color: #713F2B;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+#foodMenu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+#foodMenu button {
+    margin: 5px;
+}
+
+#cartItems {
+    margin: 15px 0;
+}
+
+#cartItems p {
+    padding: 8px 0;
+    border-bottom: 1px solid #D9BCA7;
+}
+
+#subtotal,
+#gst,
+#discount {
+    color: #49352C;
+    margin: 8px 0;
+}
+
+#finalBill {
+    margin-top: 15px;
+    color: #713F2B;
+}
+
+#placeOrderBtn {
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 94%;
+    }
+
+    header {
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    section {
+        padding: 22px;
+    }
+
+    .event-row {
+        align-items: flex-start;
+    }
+}
