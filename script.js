@@ -118,3 +118,336 @@ function showFunctionTypes() {
         "4. Selected Food: " + getFoodName();
 }
 
+const mouseTestBtn = document.getElementById("mouseTestBtn");
+const mouseOutput = document.getElementById("mouseOutput");
+
+["click", "dblclick", "mouseover", "mouseout", "mousedown", "mouseup", "mousemove"].forEach(function(eventName) {
+    mouseTestBtn.addEventListener(eventName, function() {
+        mouseOutput.textContent = "Mouse Event: " + eventName;
+    });
+});
+
+const keyboardTestBtn = document.getElementById("keyboardTestBtn");
+const keyboardOutput = document.getElementById("keyboardOutput");
+
+keyboardTestBtn.addEventListener("click", function() {
+    keyboardOutput.textContent = "Press any key on your keyboard.";
+});
+
+document.addEventListener("keydown", function(event) {
+    keyboardOutput.textContent = "Key Down: " + event.key;
+});
+
+document.addEventListener("keyup", function(event) {
+    keyboardOutput.textContent = "Key Up: " + event.key;
+});
+
+const formTestBtn = document.getElementById("formTestBtn");
+const formOutput = document.getElementById("formOutput");
+
+formTestBtn.addEventListener("click", function() {
+    formOutput.innerHTML = `
+        <form id="customerForm">
+            <label>Name:</label>
+            <input type="text" id="customerName" required>
+            <button type="submit">Submit</button>
+            <p id="formEventStatus"></p>
+        </form>
+    `;
+
+    const customerForm = document.getElementById("customerForm");
+    const customerName = document.getElementById("customerName");
+    const formEventStatus = document.getElementById("formEventStatus");
+
+    customerName.addEventListener("input", function() {
+        formEventStatus.textContent = "Input Event: " + customerName.value;
+    });
+
+    customerName.addEventListener("change", function() {
+        formEventStatus.textContent = "Change Event: " + customerName.value;
+    });
+
+    customerName.addEventListener("focus", function() {
+        formEventStatus.textContent = "Input field focused.";
+    });
+
+    customerName.addEventListener("blur", function() {
+        formEventStatus.textContent = "Input field lost focus.";
+    });
+
+    customerForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        formEventStatus.textContent =
+            "Form Submitted. Welcome " + customerName.value;
+    });
+});
+
+const windowTestBtn = document.getElementById("windowTestBtn");
+const windowOutput = document.getElementById("windowOutput");
+
+windowTestBtn.addEventListener("click", function() {
+    windowOutput.textContent =
+        "Resize or scroll the browser to test window events.";
+});
+
+window.addEventListener("load", function() {
+    windowOutput.textContent = "Window Load Event Triggered.";
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+    console.log("DOM Content Loaded");
+});
+
+window.addEventListener("resize", function() {
+    windowOutput.textContent =
+        "Window Resize Event: " + window.innerWidth + "px wide";
+});
+
+window.addEventListener("scroll", function() {
+    windowOutput.textContent =
+        "Window Scroll Event: " + Math.round(window.scrollY) + "px";
+});
+
+const triggerBox = document.querySelector("#triggers .demo-box");
+
+triggerBox.innerHTML = `
+    <h3>Event Handling Demonstration</h3>
+    <button onclick="showTriggerMessage()">Inline Event</button>
+    <button id="propertyBtn">DOM Event Property</button>
+    <button id="listenerBtn">Add Event Listener</button>
+    <button id="removeListenerBtn">Remove Event Listener</button>
+    <button id="programmaticBtn">Programmatic Click</button>
+    <button id="customEventBtn">Custom Event</button>
+    <p id="triggerOutput"></p>
+`;
+
+function showTriggerMessage() {
+    document.getElementById("triggerOutput").textContent =
+        "Inline Event Handling Executed.";
+}
+
+const triggerOutput = document.getElementById("triggerOutput");
+const propertyBtn = document.getElementById("propertyBtn");
+const listenerBtn = document.getElementById("listenerBtn");
+const removeListenerBtn = document.getElementById("removeListenerBtn");
+const programmaticBtn = document.getElementById("programmaticBtn");
+const customEventBtn = document.getElementById("customEventBtn");
+
+propertyBtn.onclick = function() {
+    triggerOutput.textContent = "DOM Event Property Executed.";
+};
+
+function listenerMessage() {
+    triggerOutput.textContent = "Event Listener Executed.";
+}
+
+listenerBtn.addEventListener("click", listenerMessage);
+
+removeListenerBtn.addEventListener("click", function() {
+    listenerBtn.removeEventListener("click", listenerMessage);
+    triggerOutput.textContent = "Event Listener Removed.";
+});
+
+programmaticBtn.addEventListener("click", function() {
+    propertyBtn.click();
+});
+
+document.addEventListener("canteenOrder", function(event) {
+    triggerOutput.textContent =
+        "Custom Event Executed: " + event.detail.message;
+});
+
+customEventBtn.addEventListener("click", function() {
+    const orderEvent = new CustomEvent("canteenOrder", {
+        detail: {
+            message: "Welcome to Campus Canteen!"
+        }
+    });
+
+    document.dispatchEvent(orderEvent);
+});
+
+document.getElementById("alertBtn").addEventListener("click", function() {
+    alert("Welcome to Campus Canteen!");
+});
+
+document.getElementById("confirmBtn").addEventListener("click", function() {
+    let answer = confirm("Would you like to continue with your order?");
+
+    document.getElementById("popupOutput").textContent =
+        answer ? "You selected OK." : "You selected Cancel.";
+});
+
+document.getElementById("promptBtn").addEventListener("click", function() {
+    let name = prompt("Please enter your name:");
+
+    document.getElementById("popupOutput").textContent =
+        name && name.trim() !== ""
+            ? "Welcome, " + name + "!"
+            : "No name entered.";
+});
+
+const foodItems = [
+    { id: 1, name: "Veg Fried Rice", price: 80 },
+    { id: 2, name: "Chicken Biryani", price: 150 },
+    { id: 3, name: "Masala Dosa", price: 60 },
+    { id: 4, name: "Sandwich", price: 50 },
+    { id: 5, name: "Fresh Juice", price: 40 }
+];
+
+let cart = [];
+
+const foodMenu = document.getElementById("foodMenu");
+const cartItems = document.getElementById("cartItems");
+
+function displayFoodMenu() {
+    foodMenu.innerHTML = "";
+
+    foodItems.forEach(function(food) {
+        const foodCard = document.createElement("div");
+
+        foodCard.className = "food-card";
+        foodCard.innerHTML = `
+            <h3>${food.name}</h3>
+            <p>Price: ₹${food.price}</p>
+            <button data-food-id="${food.id}">Add to Cart</button>
+        `;
+
+        foodMenu.appendChild(foodCard);
+    });
+}
+
+foodMenu.addEventListener("click", function(event) {
+    const foodId = Number(event.target.dataset.foodId);
+
+    if (!foodId) {
+        return;
+    }
+
+    const selectedFood = foodItems.find(function(food) {
+        return food.id === foodId;
+    });
+
+    const existingItem = cart.find(function(item) {
+        return item.id === foodId;
+    });
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({
+            ...selectedFood,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+});
+
+function updateCart() {
+    cartItems.innerHTML = "";
+
+    cart.forEach(function(item) {
+        const cartRow = document.createElement("div");
+
+        cartRow.className = "cart-item";
+        cartRow.innerHTML = `
+            <p>
+                ${item.name} - ₹${item.price}
+                <button data-action="decrease" data-id="${item.id}">-</button>
+                ${item.quantity}
+                <button data-action="increase" data-id="${item.id}">+</button>
+                <button data-action="remove" data-id="${item.id}">Remove</button>
+            </p>
+        `;
+
+        cartItems.appendChild(cartRow);
+    });
+
+    let subtotal = cart.reduce(function(total, item) {
+        return total + item.price * item.quantity;
+    }, 0);
+
+    let gst = subtotal * 0.05;
+    let discount = calculateDiscount(subtotal);
+    let finalBill = subtotal + gst - discount;
+
+    document.getElementById("subtotal").textContent =
+        "Subtotal: ₹" + subtotal.toFixed(2);
+
+    document.getElementById("gst").textContent =
+        "GST (5%): ₹" + gst.toFixed(2);
+
+    document.getElementById("discount").textContent =
+        "Discount (10%): ₹" + discount.toFixed(2);
+
+    document.getElementById("finalBill").textContent =
+        "Final Bill: ₹" + finalBill.toFixed(2);
+}
+
+cartItems.addEventListener("click", function(event) {
+    const action = event.target.dataset.action;
+    const itemId = Number(event.target.dataset.id);
+
+    if (!action || !itemId) {
+        return;
+    }
+
+    const selectedItem = cart.find(function(item) {
+        return item.id === itemId;
+    });
+
+    if (!selectedItem) {
+        return;
+    }
+
+    if (action === "increase") {
+        selectedItem.quantity++;
+    }
+
+    if (action === "decrease") {
+        selectedItem.quantity--;
+
+        if (selectedItem.quantity <= 0) {
+            cart = cart.filter(function(item) {
+                return item.id !== itemId;
+            });
+        }
+    }
+
+    if (action === "remove") {
+        cart = cart.filter(function(item) {
+            return item.id !== itemId;
+        });
+    }
+
+    updateCart();
+});
+
+document.getElementById("placeOrderBtn").addEventListener("click", function() {
+    if (cart.length === 0) {
+        alert("Your cart is empty. Please add food items first.");
+        return;
+    }
+
+    const confirmation = confirm("Are you sure you want to place your order?");
+
+    if (!confirmation) {
+        return;
+    }
+
+    const customer = prompt("Please enter your name:");
+
+    if (!customer || customer.trim() === "") {
+        alert("Please enter your name to complete the order.");
+        return;
+    }
+
+    alert("Thank you " + customer + "! Your order has been placed successfully.");
+
+    cart = [];
+    updateCart();
+});
+
+displayFoodMenu();
+updateCart();
