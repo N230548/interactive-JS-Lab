@@ -1,4 +1,3 @@
-
 console.log("Campus Canteen Application Loaded!");
 alert("Welcome to Campus Canteen");
 
@@ -450,4 +449,24 @@ document.getElementById("placeOrderBtn").addEventListener("click", function() {
 });
 
 displayFoodMenu();
-updateCart();
+updateCart();  
+
+const typingText = document.getElementById("typingText");
+
+if (typingText && typeof Typewriter !== "undefined") {
+    const writer = new Typewriter(typingText, {
+        loop: true,
+        delay: 50
+    });
+
+    writer
+        .typeString("Fresh Food, Happy Campus!")
+        .pauseFor(1500)
+        .deleteAll()
+        .typeString("Your Favourite Food, All in One Place!")
+        .pauseFor(1500)
+        .deleteAll()
+        .typeString("Delicious Moments Start Here!")
+        .pauseFor(1500)
+        .start();
+}

@@ -96,6 +96,19 @@ section {
 section h2 {
     color: #713F2B;
     margin-bottom: 12px;
+
+}
+.welcome-section{
+    display:flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items: center;
+    text-align:40px 20px;
+    padding: 50px 25px;
+    min-height: 220px;
+    gap:12px;
+    border-radius:20px;
+    
 }
 
 section h3 {
@@ -268,5 +281,99 @@ button:hover {
 
     .event-row {
         align-items: flex-start;
+    }
+}
+#home .typing-text {
+    color: #95664C;
+    font-size: 19px;
+    font-weight: 600;
+    min-height: 32px;
+    margin-top: 8px;
+}
+
+#home .Typewriter__cursor {
+    color: #C58B65;
+    font-weight: bold;
+}
+#welcomeText {
+    font-size: 38px;
+    font-weight: bold;
+    color: #95664C;
+    animation: welcomeGlow 2s infinite alternate,
+               welcomeFloat 3s ease-in-out infinite;
+}
+
+@keyframes welcomeGlow {
+    from {
+        text-shadow: 0 0 5px #C58B65;
+        color: #95664C;
+    }
+    to {
+        text-shadow: 0 0 18px #C58B65;
+        color: #49352C;
+    }
+}
+
+@keyframes welcomeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+#typingText {
+    color: #C58B65;
+    font-size: 19px;
+    font-weight: 600;
+}
+#home h2 {
+    font-size: 32px;
+    font-weight: bold;
+    background: linear-gradient(
+        90deg,
+        #49352C,
+        #C58B65,
+        #95664C,
+        #49352C
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: welcomeColor 4s linear infinite,
+               welcomeFloat 3s ease-in-out infinite;
+}
+
+#typingText {
+    color: #95664C;
+    font-size: 19px;
+    font-weight: bold;
+    min-height: 30px;
+    animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes welcomeColor {
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes welcomeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes textGlow {
+    from {
+        text-shadow: 0 0 2px #C58B65;
+    }
+    to {
+        text-shadow: 0 0 10px #C58B65;
     }
 }
