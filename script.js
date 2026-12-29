@@ -316,13 +316,14 @@ function displayFoodMenu() {
     });
 
     if (typeof VanillaTilt !== "undefined") {
-        VanillaTilt.init(document.querySelectorAll(".food-card"), {
-            max: 15,
-            speed: 400,
-            glare: true,
-            "max-glare": 0.3,
-            scale: 1.05
-        });
+       VanillaTilt.init(document.querySelectorAll(".food-card"), {
+    max: 15,
+    speed: 600,
+    glare: true,
+    "max-glare": 0.3,
+    scale: 1.05,
+    gyroscope: false
+});
     } else {
         console.log("Vanilla Tilt library not loaded");
     }
@@ -487,4 +488,15 @@ AOS.init({
     duration: 1000,
     once: true,
     offset: 100
+});
+window.addEventListener("load", function() {
+    Particles.init({
+        selector: ".background",
+        maxParticles: 50,
+        sizeVariations: 3,
+        speed: 0.4,
+        color: ["#95664C", "#C58B65", "#49352C"],
+        minDistance: 120,
+        connectParticles: true
+    });
 });
