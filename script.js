@@ -483,3 +483,8 @@ if (typingText && typeof Typewriter !== "undefined") {
         .pauseFor(1500)
         .start();
 }
+AOS.init({
+    duration: 1000,
+    once: true,
+    offset: 100
+});
