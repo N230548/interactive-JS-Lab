@@ -487,7 +487,10 @@ if (typingText && typeof Typewriter !== "undefined") {
 AOS.init({
     duration: 1000,
     once: true,
-    offset: 100
+    offset: 150,
+    easing: "ease-in-out",
+    mirror: false,
+    disable: false
 });
 window.addEventListener("load", function() {
     Particles.init({
