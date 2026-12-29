@@ -377,3 +377,14 @@ button:hover {
         text-shadow: 0 0 10px #C58B65;
     }
 }
+.food-card {
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.food-card h3,
+.food-card p,
+.food-card button {
+    transform: translateZ(20px);
+}

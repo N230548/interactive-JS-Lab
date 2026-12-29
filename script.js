@@ -314,7 +314,20 @@ function displayFoodMenu() {
 
         foodMenu.appendChild(foodCard);
     });
+
+    if (typeof VanillaTilt !== "undefined") {
+        VanillaTilt.init(document.querySelectorAll(".food-card"), {
+            max: 15,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.3,
+            scale: 1.05
+        });
+    } else {
+        console.log("Vanilla Tilt library not loaded");
+    }
 }
+
 
 foodMenu.addEventListener("click", function(event) {
     const foodId = Number(event.target.dataset.foodId);
